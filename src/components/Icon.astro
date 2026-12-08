@@ -1,0 +1,21 @@
+---
+import arrowLeft from '@tabler/icons/outline/arrow-left.svg?raw';
+import arrowRight from '@tabler/icons/outline/arrow-right.svg?raw';
+import arrowUpRight from '@tabler/icons/outline/arrow-up-right.svg?raw';
+import download from '@tabler/icons/outline/download.svg?raw';
+import telegram from '@tabler/icons/outline/brand-telegram.svg?raw';
+import mail from '@tabler/icons/outline/mail.svg?raw';
+import linkedin from '@tabler/icons/outline/brand-linkedin.svg?raw';
+import sun from '@tabler/icons/outline/sun.svg?raw';
+import moon from '@tabler/icons/outline/moon.svg?raw';
+import close from '@tabler/icons/outline/x.svg?raw';
+
+import figma from '@tabler/icons/outline/brand-figma.svg?raw';
+import terminal from '@tabler/icons/outline/terminal-2.svg?raw';
+import github from '@tabler/icons/outline/brand-github.svg?raw';
+
+const icons = { arrowLeft, arrowRight, arrowUpRight, download, telegram, mail, linkedin, sun, moon, close, figma, terminal, github };
+interface Props { name: keyof typeof icons }
+const { name } = Astro.props;
+---
+<span class="icon" aria-hidden="true" set:html={icons[name]}></span>

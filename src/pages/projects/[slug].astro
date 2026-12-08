@@ -1,0 +1,17 @@
+---
+import Page from '../../layouts/Page.astro';
+import Case from '../../components/Case.astro';
+import { projects } from '../../projects';
+
+export async function getStaticPaths() {
+  const items = await projects();
+  return items.map(entry => ({
+    params: { slug: entry.id.slice(3) },
+    props: { entry, items },
+  }));
+}
+const { entry, items } = Astro.props;
+---
+<Page title={entry.data.headline ?? entry.data.title} description={entry.data.summary}>
+  <main><Case {entry} {items}/></main>
+</Page>

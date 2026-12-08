@@ -1,0 +1,165 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { base, projectUrl } from '../projects';
+import Icon from './Icon.astro';
+
+interface Props {
+  items: CollectionEntry<'projects'>[];
+  inPanel: boolean;
+}
+
+const { items, inPanel } = Astro.props;
+---
+<related-cases>
+  <section aria-label="Другие кейсы">
+    <div class="carousel-heading">
+      <h2>Другие кейсы</h2>
+      <div class="carousel-controls" hidden>
+        <button type="button" aria-label="Прокрутить влево" aria-disabled="true"><Icon name="arrowLeft"/></button>
+        <button type="button" aria-label="Прокрутить вправо" aria-disabled="true"><Icon name="arrowRight"/></button>
+      </div>
+    </div>
+    <ul class="carousel-track" role="list">
+      {items.map(({ id, data }) => (
+        <li>
+          <a class="carousel-card underline-trigger" href={projectUrl(id)} data-panel={inPanel ? 'case-'+id.slice(3) : undefined}>
+            <img src={base+data.cover} width="960" height="600" alt="" loading="lazy" decoding="async"/>
+            <span class="underline-label">{data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</related-cases>
+
+<style>
+  related-cases { display: block; min-width: 0; }
+  .carousel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  h2 { font-size: 23px; letter-spacing: -.035em; }
+  .carousel-controls { display: flex; gap: 6px; flex-shrink: 0; }
+  .carousel-controls button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    cursor: pointer;
+  }
+  .carousel-controls button[aria-disabled="true"] { color: var(--muted); opacity: .5; cursor: default; }
+  .carousel-controls button[aria-disabled="false"]:hover { background: var(--surface); }
+  .carousel-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(148px, 54%, 244px);
+    gap: 14px;
+    overflow-x: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 6px;
+    scrollbar-width: none;
+  }
+  .carousel-track.is-dragging {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    user-select: none;
+  }
+  .carousel-track.is-dragging, .carousel-track.is-dragging .carousel-card { cursor: grabbing; }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-track li { min-width: 0; scroll-snap-align: start; }
+  .carousel-card { display: grid; gap: 7px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 600; }
+  .carousel-card img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; background: var(--surface); }
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-track { scroll-behavior: smooth; }
+  }
+</style>
+
+<script>
+  class RelatedCases extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>('.carousel-track')!;
+      const controls = this.querySelector<HTMLElement>('.carousel-controls')!;
+      const [previous, next] = controls.querySelectorAll('button');
+
+      const update = () => {
+        const end = track.scrollWidth - track.clientWidth;
+        controls.hidden = end <= 1;
+        previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+        next.setAttribute('aria-disabled', String(track.scrollLeft >= end - 1));
+      };
+
+      const listeners = new AbortController();
+      const options = { signal: listeners.signal };
+      const scroll = (button: HTMLButtonElement, direction: number) => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        const firstCard = track.firstElementChild!;
+        const step = firstCard.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+        track.scrollBy({ left: direction * step });
+      };
+
+      previous.addEventListener('click', () => scroll(previous, -1), options);
+      next.addEventListener('click', () => scroll(next, 1), options);
+      track.addEventListener('scroll', update, { ...options, passive: true });
+
+      let dragStart: { x: number; left: number } | undefined;
+      let dragged = false;
+      const endDrag = () => {
+        dragStart = undefined;
+        track.classList.remove('is-dragging');
+      };
+
+      track.addEventListener('mousedown', event => {
+        if (event.button !== 1 || track.scrollWidth <= track.clientWidth) return;
+        event.preventDefault();
+        dragStart = { x: event.clientX, left: track.scrollLeft };
+        dragged = false;
+      }, options);
+
+      window.addEventListener('mousemove', event => {
+        if (!dragStart) return;
+        if (!(event.buttons & 4)) {
+          endDrag();
+          return;
+        }
+
+        const distance = event.clientX - dragStart.x;
+        if (!dragged && Math.abs(distance) < 4) return;
+        dragged = true;
+        track.classList.add('is-dragging');
+        track.scrollLeft = dragStart.left - distance;
+      }, options);
+
+      window.addEventListener('mouseup', event => {
+        if (event.button === 1) endDrag();
+      }, options);
+      window.addEventListener('blur', endDrag, options);
+      track.addEventListener('auxclick', event => {
+        if (event.button === 1 && dragged) {
+          event.preventDefault();
+          dragged = false;
+        }
+      }, options);
+
+      const resize = new ResizeObserver(update);
+      resize.observe(track);
+      update();
+      this.cleanup = () => {
+        endDrag();
+        listeners.abort();
+        resize.disconnect();
+      };
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+    }
+  }
+
+  customElements.define('related-cases', RelatedCases);
+</script>

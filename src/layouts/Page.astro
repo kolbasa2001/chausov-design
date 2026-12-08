@@ -1,0 +1,31 @@
+---
+import '../style.css';
+import '@fontsource-variable/onest';
+import { profile } from '../profile';
+import t from '../i18n/ru';
+const { title, description = t.intro } = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script is:inline>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <title>{title} — {profile.name}</title>
+  <meta name="description" content={description}/>
+</head>
+<body>
+  <slot/>
+  <script>
+    document.addEventListener('dragstart', event => {
+      if (event.target instanceof Element && event.target.closest('a, img')) event.preventDefault();
+    });
+  </script>
+</body>
+</html>

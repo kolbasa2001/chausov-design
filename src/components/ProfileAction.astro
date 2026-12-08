@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  panel?: string;
+}
+
+const { label, panel } = Astro.props;
+const Tag = panel ? 'button' : 'a';
+const attributes = panel
+  ? { type: 'button' as const, 'data-panel': panel }
+  : { role: 'link' as const, 'aria-disabled': 'true' as const };
+---
+<Tag class="profile-action underline-trigger" {...attributes}>
+  <span class="underline-label">{label}</span>
+  <Icon name="arrowUpRight"/>
+</Tag>
+
+<style>
+  .profile-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+</style>
