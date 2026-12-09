@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="ru"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script><title>Как выбрать маршрут, если нужен лифт — Иван Иванов</title><meta name="description" content="Маршрут без лишних пересадок."><link rel="stylesheet" href="/chausov-design/_astro/Case.Jaxk7zSh.css"></head> <body>  <main><article class="case"> <a class="return" href="/chausov-design/#works"><span class="icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-left"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 12l14 0" />
+  <path d="M5 12l6 6" />
+  <path d="M5 12l6 -6" />
+</svg></span> Все работы</a> <p class="eyebrow">Линия · Концепт · Городская мобильность</p> <h1 id="case-title">Как выбрать маршрут, если нужен лифт</h1> <p class="lead">Сравнение маршрутов показывает лестницы и лифты рядом со временем поездки.</p>  <img class="case-cover" src="/chausov-design/line.webp" width="960" height="600" alt="Линия"> <div class="prose"><h2 id="сделать-варианты-сопоставимыми">Сделать варианты сопоставимыми</h2>
+<p>В начале проекта карта выглядела убедительно, но требовала прочитать детали каждой пересадки. Я вынес время и условия перехода в одно место. Две строки повторяют одинаковый порядок признаков: сначала длительность, затем ограничение. Поэтому сравнение можно сделать прямо в списке, без запоминания данных из предыдущего экрана.</p>
+<p><img alt="Два маршрута: через площадь с лестницами и через набережную с лифтом" loading="lazy" decoding="async" width="960" height="600" src="/chausov-design/_astro/line-1.DXrrLj_A_Z1h5iBq.webp" srcset=""></p>
+<h2 id="когда-одна-минута-важнее-пяти">Когда одна минута важнее пяти</h2>
+<p>На станции с двумя выходами самый быстрый маршрут на карте может оказаться неудобным на месте. В этом сценарии пассажир едет с чемоданом и хочет заранее понять, где ему придётся искать лифт.</p>
+<blockquote>
+<p>«Я готов пройти лишнюю остановку, если знаю, что дальше не будет лестницы». Реплика из учебного сценария.</p>
+</blockquote>
+<h2 id="как-устроен-выбор">Как устроен выбор</h2>
+<ol>
+<li>Введите конечный адрес.</li>
+<li>Сравните два варианта по числу пересадок и доступности лифта.</li>
+<li>Откройте участок пути, чтобы увидеть нужный выход.</li>
+</ol>
+<h3 id="показать-препятствия-до-выбора-маршрута">Показать препятствия до выбора маршрута</h3>
+<table>
+<thead>
+<tr>
+<th>Вариант</th>
+<th>Время</th>
+<th>Переход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Через площадь</td>
+<td>24 минуты</td>
+<td>Две лестницы</td>
+</tr>
+<tr>
+<td>Через набережную</td>
+<td>29 минут</td>
+<td>Лифт</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Решение:</strong> показывать ограничения рядом со временем поездки. Следующая проверка — сможет ли пассажир объяснить свой выбор, ещё не открывая подробности маршрута.</p>
+<h2 id="подсказать-выход-в-нужный-момент">Подсказать выход в нужный момент</h2>
+<p>После выбора появляется инструкция на конкретном участке. На экране можно проверить, что лифт находится справа от турникетов, а не только узнать о его наличии. Подсказка остаётся привязана к выходу № 2: на станции с несколькими выходами неверная привязка направила бы пассажира к другой стороне улицы.</p>
+<p><img alt="Карточка участка маршрута с номером выхода и расположением лифта" loading="lazy" decoding="async" width="960" height="600" src="/chausov-design/_astro/line-2.C0d7FoRn_ZwTqKN.webp" srcset=""></p>
+<h2 id="предусмотреть-изменение-условий">Предусмотреть изменение условий</h2>
+<p>Если лифт закрывается, маршрут сохраняет контекст: пользователь видит, какая именно пересадка изменилась и почему появился другой вариант. Для проверки прототипа я бы дал задачу пассажирам с багажом и попросил назвать выход и условие пересадки сразу после выбора.</p>
+<p><img alt="Уведомление о закрытом лифте с предложением перестроить маршрут" loading="lazy" decoding="async" width="960" height="600" src="/chausov-design/_astro/line-3.qfmu8NK3_Z1OlUED.webp" srcset=""></p></div> <div class="related"> <related-cases data-astro-cid-nzmulw3q="true"> <section aria-label="Другие кейсы" data-astro-cid-nzmulw3q> <div class="carousel-heading" data-astro-cid-nzmulw3q> <h2 data-astro-cid-nzmulw3q>Другие кейсы</h2> <div class="carousel-controls" hidden data-astro-cid-nzmulw3q> <button type="button" aria-label="Прокрутить влево" aria-disabled="true" data-astro-cid-nzmulw3q><span class="icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-left"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 12l14 0" />
+  <path d="M5 12l6 6" />
+  <path d="M5 12l6 -6" />
+</svg></span></button> <button type="button" aria-label="Прокрутить вправо" aria-disabled="true" data-astro-cid-nzmulw3q><span class="icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-right"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 12l14 0" />
+  <path d="M13 18l6 -6" />
+  <path d="M13 6l6 6" />
+</svg></span></button> </div> </div> <ul class="carousel-track" role="list" data-astro-cid-nzmulw3q> <li data-astro-cid-nzmulw3q> <a class="carousel-card underline-trigger" href="/chausov-design/projects/balance/" data-astro-cid-nzmulw3q> <img src="/chausov-design/balance.webp" width="960" height="600" alt="" loading="lazy" decoding="async" data-astro-cid-nzmulw3q> <span class="underline-label" data-astro-cid-nzmulw3q>Баланс</span> </a> </li><li data-astro-cid-nzmulw3q> <a class="carousel-card underline-trigger" href="/chausov-design/projects/shelf/" data-astro-cid-nzmulw3q> <img src="/chausov-design/shelf.webp" width="960" height="600" alt="" loading="lazy" decoding="async" data-astro-cid-nzmulw3q> <span class="underline-label" data-astro-cid-nzmulw3q>Полка</span> </a> </li><li data-astro-cid-nzmulw3q> <a class="carousel-card underline-trigger" href="/chausov-design/projects/pulse/" data-astro-cid-nzmulw3q> <img src="/chausov-design/pulse.webp" width="960" height="600" alt="" loading="lazy" decoding="async" data-astro-cid-nzmulw3q> <span class="underline-label" data-astro-cid-nzmulw3q>Пульс</span> </a> </li><li data-astro-cid-nzmulw3q> <a class="carousel-card underline-trigger" href="/chausov-design/projects/interval/" data-astro-cid-nzmulw3q> <img src="/chausov-design/interval.webp" width="960" height="600" alt="" loading="lazy" decoding="async" data-astro-cid-nzmulw3q> <span class="underline-label" data-astro-cid-nzmulw3q>Интервал</span> </a> </li> </ul> </section> </related-cases>  <script type="module">class L extends HTMLElement{connectedCallback(){const e=this.querySelector(".carousel-track"),d=this.querySelector(".carousel-controls"),[o,a]=d.querySelectorAll("button"),c=()=>{const t=e.scrollWidth-e.clientWidth;d.hidden=t<=1,o.setAttribute("aria-disabled",String(e.scrollLeft<=1)),a.setAttribute("aria-disabled",String(e.scrollLeft>=t-1))},u=new AbortController,s={signal:u.signal},f=(t,i)=>{if(t.getAttribute("aria-disabled")==="true")return;const g=e.firstElementChild.getBoundingClientRect().width+parseFloat(getComputedStyle(e).columnGap);e.scrollBy({left:i*g})};o.addEventListener("click",()=>f(o,-1),s),a.addEventListener("click",()=>f(a,1),s),e.addEventListener("scroll",c,{...s,passive:!0});let n,r=!1;const l=()=>{n=void 0,e.classList.remove("is-dragging")};e.addEventListener("mousedown",t=>{t.button!==1||e.scrollWidth<=e.clientWidth||(t.preventDefault(),n={x:t.clientX,left:e.scrollLeft},r=!1)},s),window.addEventListener("mousemove",t=>{if(!n)return;if(!(t.buttons&4)){l();return}const i=t.clientX-n.x;!r&&Math.abs(i)<4||(r=!0,e.classList.add("is-dragging"),e.scrollLeft=n.left-i)},s),window.addEventListener("mouseup",t=>{t.button===1&&l()},s),window.addEventListener("blur",l,s),e.addEventListener("auxclick",t=>{t.button===1&&r&&(t.preventDefault(),r=!1)},s);const b=new ResizeObserver(c);b.observe(e),c(),this.cleanup=()=>{l(),u.abort(),b.disconnect()}}disconnectedCallback(){this.cleanup?.()}}customElements.define("related-cases",L);</script> <a class="return" href="/chausov-design/#works"><span class="icon" aria-hidden="true"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-left"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M5 12l14 0" />
+  <path d="M5 12l6 6" />
+  <path d="M5 12l6 -6" />
+</svg></span> Все работы</a> </div> </article></main>  <script type="module">document.addEventListener("dragstart",t=>{t.target instanceof Element&&t.target.closest("a, img")&&t.preventDefault()});</script> </body> </html>
